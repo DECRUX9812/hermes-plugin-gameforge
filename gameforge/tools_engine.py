@@ -153,7 +153,7 @@ def forge_export(args: dict) -> str:
     title = proj.load(p).get("name") or "game"
     cfg_file = p / "web" / "game.json"
     if cfg_file.exists():
-        title = json.loads(cfg_file.read_text()).get("title", title)
+        title = json.loads(cfg_file.read_text(encoding="utf-8")).get("title", title)
     if args.get("source"):
         web_dir = Path(os.path.expanduser(args["source"])).resolve()
         root = p.resolve()
