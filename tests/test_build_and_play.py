@@ -41,7 +41,7 @@ def test_playtester_catches_a_runtime_crash(game, tmp_path):
     js = (broken / "game.js").read_text(encoding="utf-8")
     js = js.replace("  const p = player, sp = cfg.player.speed;",
                     "  if ((now() - t0) > 3000) player.bag.items.push(1);\n  const p = player, sp = cfg.player.speed;", 1)
-    (broken / "game.js").write_text(js)
+    (broken / "game.js").write_text(js, encoding="utf-8")
     rep = WebPlaytester(broken, tmp_path / "pt", duration=12, seed=1).run()
     assert rep["verdict"] == "BROKEN"
     assert any(i["severity"] == "critical" and "TypeError" in i["detail"] for i in rep["issues"])
@@ -54,7 +54,7 @@ def test_playtester_flags_a_level_where_nothing_happens(game, tmp_path):
     shutil.copytree(game / "web", empty)
     cfg = json.loads((empty / "game.json").read_text(encoding="utf-8"))
     cfg["map"] = [r.replace("c", ".").replace("s", ".") for r in cfg["map"]]
-    (empty / "game.json").write_text(json.dumps(cfg))
+    (empty / "game.json").write_text(json.dumps(cfg), encoding="utf-8")
     rep = WebPlaytester(empty, tmp_path / "pt", duration=25, seed=1).run()
     assert any(i["title"] == "Nothing happens" for i in rep["issues"])
 
